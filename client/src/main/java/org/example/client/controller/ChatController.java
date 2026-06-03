@@ -162,9 +162,6 @@ public class ChatController implements NetworkListener {
         this.userPhone = phone;
         ResourceBundle bundle = LanguageManager.getBundle();
 
-        System.out.println("=== ДАНІ ПРОФІЛЮ ВІД СЕРВЕРА ===");
-        System.out.println("Повний рядок: " + initialDbData);
-
         try {
             String[] dbFields = initialDbData.split("\\|\\|", -1);
             if (dbFields.length < 5) {
