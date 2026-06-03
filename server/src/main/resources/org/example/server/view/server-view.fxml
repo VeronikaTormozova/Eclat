@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+
+<StackPane prefHeight="550.0" prefWidth="850.0" style="-fx-background-color: #000000;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.server.controller.ServerController">
+    <children>
+        <VBox style="-fx-background-color: #000000;">
+            <children>
+                <HBox fx:id="titleBar" alignment="CENTER_RIGHT" prefHeight="35.0" style="-fx-background-color: #12011c; -fx-padding: 0 5 0 15;">
+                    <children>
+                        <Label text="Éclat Server Monitor" textFill="#b18fc4" style="-fx-font-family: 'NSimSun'; -fx-font-size: 18.0; -fx-font-weight: bold;" />
+                        <HBox HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleMinimizeWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="—" />
+                        <Button mnemonicParsing="false" onAction="#handleCloseWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="✕" />
+                    </children>
+                </HBox>
+
+                <HBox VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                    <children>
+                        <VBox prefWidth="320.0" spacing="12.0" style="-fx-background-color: #09010f; -fx-border-color: #230b36; -fx-border-width: 0 2 0 0; -fx-padding: 15;">
+                            <children>
+                                <Label text="CONVERSATIONS:" textFill="#b18fc4" style="-fx-font-family: 'NSimSun'; -fx-font-size: 18.0;" />
+                                <javafx.scene.control.TextField fx:id="searchField" promptText="Search by phone number..."
+                                                                style="-fx-background-color: #12011c; -fx-text-fill: #f7e6f7; -fx-border-color: #230b36; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-family: 'NSimSun'; -fx-font-size: 13px;" />
+                                <ListView fx:id="sessionsListView" VBox.vgrow="ALWAYS" style="-fx-background-color: #12011c; -fx-background-radius: 8; -fx-border-color: #230b36; -fx-border-radius: 8; -fx-control-inner-background: #12011c; -fx-control-inner-background-alt: #160224; -fx-font-family: 'NSimSun'; -fx-font-size: 13px;" />
+                            </children>
+                        </VBox>
+
+                        <VBox HBox.hgrow="ALWAYS" spacing="0.0" style="-fx-background-color: #000000;">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" prefHeight="50.0" style="-fx-background-color: #09010f; -fx-padding: 5 15 5 15; -fx-border-color: #230b36; -fx-border-width: 0 0 2 0;">
+                                    <children>
+                                        <Label fx:id="selectedSessionLabel" text="Select a conversation to inspect" textFill="#f7e6f7" style="-fx-font-family: 'NSimSun'; -fx-font-weight: bold; -fx-font-size: 15px;" />
+                                    </children>
+                                </HBox>
+
+                                <VBox VBox.vgrow="ALWAYS" style="-fx-padding: 15; -fx-background-color: #000000;">
+                                    <children>
+                                        <TextArea fx:id="sessionLogTextArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" style="-fx-control-inner-background: #000000; -fx-text-fill: #f7e6f7; -fx-background-color: transparent; -fx-border-color: #12011c; -fx-border-radius: 8; -fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+    <effect>
+        <InnerShadow blurType="GAUSSIAN" height="41.3" radius="20.35" width="42.1">
+            <color>
+                <Color red="0.699" green="0.617" blue="0.715" opacity="0.4" />
+            </color>
+        </InnerShadow>
+    </effect>
+</StackPane>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" style="-fx-background-color: #000;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.client.controller.WelcomeController">
+    <children>
+        <HBox fx:id="titleBar" alignment="CENTER_RIGHT" prefHeight="35.0" spacing="0.0" style="-fx-background-color: #12011c; -fx-padding: 0 5 0 15;">
+            <children>
+                <Label text="%welcome.title" textFill="#b18fc4" style="-fx-font-family: 'NSimSun'; -fx-font-size: 18;" />
+                <HBox HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#handleToggleLanguage" style="-fx-background-color: transparent; -fx-text-fill: #f7e6f7; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 17;" text="%welcome.langBtn" />
+                <Button mnemonicParsing="false" onAction="#handleMinimizeWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="—" />
+                <Button mnemonicParsing="false" onAction="#handleCloseWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="✕" />
+            </children>
+        </HBox>
+        <VBox alignment="CENTER" spacing="40.0" VBox.vgrow="ALWAYS" style="-fx-padding: 20 40 30 40;">
+            <children>
+                <VBox alignment="CENTER">
+                    <children>
+                        <Label text="Éclat" textFill="#8600b7" style="-fx-font-family: 'NSimSun'; -fx-font-size: 71;">
+                            <effect>
+                                <Lighting bumpInput="$null" diffuseConstant="0.92" specularConstant="0.79" specularExponent="3.85" surfaceScale="1.19">
+                                    <light>
+                                        <Light.Distant azimuth="130.87" elevation="25.19" />
+                                    </light>
+                                </Lighting>
+                            </effect>
+                        </Label>
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" spacing="15.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#handleOpenLogin" prefHeight="45.0" prefWidth="260.0" style="-fx-background-color: #b18fc4; -fx-text-fill: #f7e6f7; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 16;" text="%welcome.login">
+                            <effect>
+                                <InnerShadow choke="0.27" height="19.12" radius="9.04" width="19.04">
+                                    <color>
+                                        <Color opacity="0.7492354512214661" />
+                                    </color>
+                                </InnerShadow>
+                            </effect>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#handleOpenSignUp" prefHeight="45.0" prefWidth="260.0" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-border-color: #b18fc4; -fx-border-radius: 8; -fx-border-width: 2; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 16;" text="%welcome.signup">
+                            <effect>
+                                <InnerShadow height="2.34" radius="11.782499999999999" width="46.79">
+                                    <color>
+                                        <Color opacity="0.40366965532302856" />
+                                    </color>
+                                </InnerShadow>
+                            </effect>
+                        </Button>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+    <effect>
+        <InnerShadow blurType="GAUSSIAN" height="41.3" radius="20.35" width="42.1">
+            <color>
+                <Color red="0.6994411945343018" green="0.6176998019218445" blue="0.7157894968986511" />
+            </color>
+        </InnerShadow>
+    </effect>
+</VBox>

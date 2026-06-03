@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ComboBox?>
+
+<VBox alignment="TOP_CENTER" spacing="0.0" style="-fx-background-color: #000;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.client.controller.LogInController">
+    <children>
+        <HBox fx:id="titleBar" alignment="CENTER_RIGHT" prefHeight="35.0" spacing="0.0" style="-fx-background-color: #12011c;">
+            <padding>
+                <Insets left="5.0" right="5.0" />
+            </padding>
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleBackToWelcome" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand;" text="←">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Button>
+
+                <Label text="%login.title" textFill="#b18fc4">
+                    <font>
+                        <Font name="Courier New" size="18.0" />
+                    </font>
+                    <HBox.margin>
+                        <Insets left="5.0" />
+                    </HBox.margin>
+                </Label>
+                <HBox HBox.hgrow="ALWAYS" />
+
+                <Button mnemonicParsing="false" onAction="#handleMinimizeWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand;" text="—">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button mnemonicParsing="false" onAction="#handleCloseWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand;" text="✕">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Button>
+            </children>
+        </HBox>
+
+        <VBox alignment="CENTER" spacing="15.0">
+            <padding>
+                <Insets bottom="30.0" left="40.0" right="40.0" top="150.0" />
+            </padding>
+            <children>
+                <Label text="Éclat" textAlignment="CENTER" textFill="#8600b7" style="-fx-font-family: 'NSimSun'; -fx-font-size: 71px;">
+                    <VBox.margin>
+                        <Insets bottom="10.0" />
+                    </VBox.margin>
+                    <effect>
+                        <Lighting bumpInput="$null" diffuseConstant="0.92" specularConstant="0.79" specularExponent="3.85" surfaceScale="1.19">
+                            <light>
+                                <Light.Distant azimuth="130.87" elevation="25.19" />
+                            </light>
+                        </Lighting>
+                    </effect>
+                </Label>
+
+                <VBox alignment="CENTER_LEFT" spacing="3.0" maxWidth="300.0">
+                    <children>
+                        <HBox spacing="3.0">
+                            <Label text="%server" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14;" />
+                            <Label text="*" textFill="RED" style="-fx-font-family: 'Courier New'; -fx-font-size: 14; -fx-font-weight: bold;" />
+                        </HBox>
+                        <TextField fx:id="ipField" prefHeight="35.0" promptText="..." style="-fx-background-radius: 5; -fx-background-color: #e8e6e8; -fx-font-family: 'Courier New'; -fx-font-size: 16px;" text="localhost" />
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER_LEFT" spacing="3.0" maxWidth="300.0">
+                    <children>
+                        <HBox spacing="3.0">
+                            <Label text="%phone" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14;" />
+                            <Label text="*" textFill="RED" style="-fx-font-family: 'Courier New'; -fx-font-size: 14; -fx-font-weight: bold;" />
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="5.0">
+                            <children>
+                                <ComboBox fx:id="countryComboBox" prefHeight="35.0" prefWidth="130.0" style="-fx-background-radius: 5; -fx-background-color: #e8e6e8; -fx-font-family: 'Courier New'; -fx-font-size: 16px;" />
+                                <TextField fx:id="phoneField" HBox.hgrow="ALWAYS" prefHeight="35.0" promptText="XX XXX XX XX" style="-fx-background-radius: 5; -fx-background-color: #e8e6e8; -fx-font-family: 'Courier New'; -fx-font-size: 16px;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER_LEFT" spacing="3.0" maxWidth="300.0">
+                    <children>
+                        <HBox spacing="3.0">
+                            <Label text="%password" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14;" />
+                            <Label text="*" textFill="RED" style="-fx-font-family: 'Courier New'; -fx-font-size: 14; -fx-font-weight: bold;" />
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="0.0">
+                            <children>
+                                <StackPane HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <TextField fx:id="passwordTextField" managed="false" visible="false" prefHeight="35.0" promptText="%password" style="-fx-background-radius: 5 0 0 5; -fx-background-color: #e8e6e8; -fx-font-family: 'Courier New'; -fx-font-size: 18px;" />
+                                        <PasswordField fx:id="passwordField" prefHeight="35.0" promptText="..." style="-fx-background-radius: 5 0 0 5; -fx-background-color: #e8e6e8; -fx-font-family: 'Courier New'; -fx-font-size: 18px;" />
+                                    </children>
+                                </StackPane>
+                                <Button mnemonicParsing="false" onAction="#handleTogglePassword" prefHeight="35.0" prefWidth="35.0" style="-fx-background-color: #e8e6e8; -fx-background-radius: 0 5 5 0; -fx-cursor: hand;" text="👁" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+
+                <VBox alignment="CENTER" spacing="12.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#handleLogin" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #b18fc4; -fx-background-radius: 8; -fx-cursor: hand; -fx-text-fill: #f7e6f7;" text="%login">
+                            <font>
+                                <Font name="Courier New" size="15.0" />
+                            </font>
+                            <effect>
+                                <InnerShadow height="10.0" radius="3.25" width="5.0" />
+                            </effect>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#handleBackToWelcome" style="-fx-background-color: transparent; -fx-text-fill: #e8e6e8; -fx-cursor: hand;" text="%login.back">
+                            <font>
+                                <Font name="Courier New" size="14.0" />
+                            </font>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Label fx:id="errorLabel" textAlignment="CENTER" textFill="#ff4d4d" wrapText="true">
+                            <font>
+                                <Font name="Courier New" size="16.0" />
+                            </font>
+                        </Label>
+
+                        <Button fx:id="suggestSignUpBtn" managed="false" visible="false" mnemonicParsing="false" onAction="#handleSuggestSignUp" prefHeight="30.0" prefWidth="180.0" style="-fx-background-color: transparent; -fx-border-color: #b18fc4; -fx-border-width: 1px; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand; -fx-text-fill: #b18fc4;" text="%login.registerBtn">
+                            <font>
+                                <Font name="Courier New" size="14.0" />
+                            </font>
+                        </Button>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+    <effect>
+        <InnerShadow blurType="GAUSSIAN" height="41.3" radius="20.35" width="42.1">
+            <color>
+                <Color red="0.6994411945343018" green="0.6176998019218445" blue="0.7157894968986511" />
+            </color>
+        </InnerShadow>
+    </effect>
+</VBox>

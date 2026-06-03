@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.image.ImageView?>
+
+<StackPane prefHeight="650.0" prefWidth="850.0" style="-fx-background-color: #000000;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.client.controller.ChatController">
+    <children>
+        <VBox style="-fx-background-color: #000000;">
+            <children>
+                <HBox fx:id="titleBar" alignment="CENTER_RIGHT" prefHeight="35.0" spacing="0.0" style="-fx-background-color: #12011c; -fx-padding: 0 5 0 15;">
+                    <children>
+                        <Label text="%chat.title" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 18.0;" />
+                        <HBox HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleMinimizeWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="—" />
+                        <Button fx:id="maximizeBtn" mnemonicParsing="false" onAction="#handleMaximizeWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 12;" text="🗖" />
+                        <Button mnemonicParsing="false" onAction="#handleCloseWindow" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="✕" />
+                    </children>
+                </HBox>
+
+                <HBox VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                    <children>
+                        <VBox prefWidth="290.0" spacing="12.0" style="-fx-background-color: #09010f; -fx-border-color: #230b36; -fx-border-width: 0 2 0 0; -fx-padding: 15;">
+                            <children>
+                                <HBox fx:id="myProfileHeader" alignment="CENTER_LEFT" spacing="12.0" onMouseClicked="#handleToggleProfilePanel" style="-fx-cursor: hand; -fx-background-color: #12011c; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #230b36; -fx-border-radius: 8; -fx-border-width: 1;">
+                                    <children>
+                                        <Circle fx:id="myAvatarCircle" fill="#000000" radius="24.0" stroke="#b18fc4" strokeWidth="1.5" />
+                                        <VBox alignment="CENTER_LEFT" spacing="2.0">
+                                            <children>
+                                                <Label fx:id="myDisplayNameLabel" text="%nickname" textFill="#f7e6f7" style="-fx-font-family: 'Courier New'; -fx-font-weight: bold; -fx-font-size: 14.0;" />
+                                                <Label fx:id="myUsernameLabel" text="@username" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 12.0;" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <HBox spacing="5.0" alignment="CENTER">
+                                    <children>
+                                        <TextField fx:id="searchField" promptText="%chat.search" HBox.hgrow="ALWAYS" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-text-fill: #f7e6f7; -fx-prompt-text-fill: #685075; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-font-family: 'Courier New'; -fx-font-size: 13px; -fx-pref-height: 32;" />
+                                    </children>
+                                </HBox>
+
+                                <Label text="%chat.chats" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-weight: bold; -fx-font-size: 14.0;">
+                                    <VBox.margin>
+                                        <Insets top="5.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <ListView fx:id="usersListView" VBox.vgrow="ALWAYS" style="-fx-background-color: #12011c; -fx-background-radius: 8; -fx-border-color: #230b36; -fx-border-radius: 8; -fx-control-inner-background: #12011c; -fx-control-inner-background-alt: #160224; -fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                            </children>
+                        </VBox>
+
+                        <VBox HBox.hgrow="ALWAYS" spacing="0.0" style="-fx-background-color: #000000;">
+                            <children>
+                                <HBox fx:id="chatHeader" alignment="CENTER_LEFT" prefHeight="50.0" spacing="15.0" style="-fx-background-color: #09010f; -fx-padding: 5 15 5 15; -fx-border-color: #230b36; -fx-border-width: 0 0 2 0;">
+                                    <children>
+                                        <VBox alignment="CENTER_LEFT" spacing="2.0">
+                                            <children>
+                                                <Label fx:id="currentChatNameLabel" text="%chat.select" textFill="#f7e6f7" style="-fx-font-family: 'Courier New'; -fx-font-weight: bold; -fx-font-size: 15px;" />
+                                                <Label fx:id="currentChatStatusLabel" text="" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 11px;" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <VBox VBox.vgrow="ALWAYS" style="-fx-padding: 15; -fx-background-color: #000000;">
+                                    <children>
+                                        <StackPane VBox.vgrow="ALWAYS" alignment="BOTTOM_RIGHT">
+                                            <children>
+                                                <ListView fx:id="chatMessageListView" style="-fx-background-color: transparent; -fx-background-radius: 8; -fx-border-color: #12011c; -fx-border-radius: 8; -fx-control-inner-background: #000000;" />
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                <HBox spacing="10.0" style="-fx-padding: 0 15 15 15; -fx-background-color: #000000;">
+                                    <children>
+                                        <Button fx:id="btnAttachFile" onAction="#handleAttachFile" style="-fx-background-color: #12011c; -fx-text-fill: #b18fc4; -fx-border-color: #230b36; -fx-border-radius: 50; -fx-background-radius: 50; -fx-cursor: hand; -fx-font-weight: bold; -fx-font-size: 16px;" text="+" prefWidth="35.0" prefHeight="35.0"/>
+                                        <TextField fx:id="messageField" onAction="#handleSendMessage" prefHeight="38.0" promptText="%chat.message" HBox.hgrow="ALWAYS" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-text-fill: #f7e6f7; -fx-prompt-text-fill: #685075; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-font-family: 'Courier New'; -fx-font-size: 14px;"/>
+                                        <Button mnemonicParsing="false" onAction="#handleSendMessage" prefHeight="38.0" prefWidth="110.0" style="-fx-background-color: #b18fc4; -fx-text-fill: #12011c; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 14px;" text="%chat.send">
+                                            <effect>
+                                                <InnerShadow choke="0.2" height="10.0" radius="4.5" width="10.0">
+                                                    <color>
+                                                        <Color opacity="0.5" />
+                                                    </color>
+                                                </InnerShadow>
+                                            </effect>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox fx:id="profileEditPanel" alignment="TOP_CENTER" visible="false" managed="false" style="-fx-background-color: rgba(0, 0, 0, 0.85);">
+            <children>
+                <HBox fx:id="profileTitleBar" alignment="CENTER_RIGHT" prefHeight="35.0" style="-fx-background-color: #12011c; -fx-padding: 0 5 0 15;">
+                    <children>
+                        <Label text="%profile.title" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 18.0;" />
+                        <HBox HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleToggleProfilePanel" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="✕" />
+                    </children>
+                </HBox>
+
+                <VBox alignment="CENTER" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox maxWidth="420.0" spacing="20.0" style="-fx-background-color: #09010f; -fx-background-radius: 12; -fx-padding: 30; -fx-border-color: #230b36; -fx-border-radius: 12; -fx-border-width: 1.5;">
+                            <effect>
+                                <DropShadow radius="25.0">
+                                    <color>
+                                        <Color red="0.694" green="0.56" blue="0.768" opacity="0.15" />
+                                    </color>
+                                </DropShadow>
+                            </effect>
+                            <children>
+                                <VBox alignment="CENTER" spacing="15.0">
+                                    <children>
+                                        <Rectangle fx:id="myMenuAvatarRect" width="140.0" height="140.0" arcWidth="16.0" arcHeight="16.0" fill="#000000" stroke="transparent">
+                                            <effect>
+                                                <DropShadow radius="15.0" spread="0.1">
+                                                    <color>
+                                                        <Color red="0.968" green="0.901" blue="0.968" opacity="0.6" />
+                                                    </color>
+                                                </DropShadow>
+                                            </effect>
+                                        </Rectangle>
+                                        <HBox alignment="CENTER" spacing="10.0">
+                                            <children>
+                                                <Button mnemonicParsing="false" onAction="#handleEditAvatar" style="-fx-background-color: transparent; -fx-text-fill: #f7e6f7; -fx-border-color: #f7e6f7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 14px; -fx-padding: 5 15 5 15;" text="%profile.photo" />
+                                                <Button mnemonicParsing="false" onAction="#handleDeleteAvatar" style="-fx-background-color: transparent; -fx-text-fill: #ff5555; -fx-border-color: #ff5555; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 14px; -fx-padding: 5 15 5 15;" text="%profile.avatar.delete" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="%profile.nickname" textFill="#cdc4d4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                        <TextField fx:id="profileNameField" prefHeight="35.0" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-text-fill: #f7e6f7; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-padding: 0 10 0 10;" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="%profile.birth" textFill="#cdc4d4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <DatePicker fx:id="profileBirthDatePicker" prefHeight="35.0" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" editable="false" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-control-inner-background: #1a0826; -fx-text-inner-color: #f7e6f7; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-cursor: hand; -fx-arrow-button-width: 0; -fx-arrow-button-padding: 0;" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="%profile.about" textFill="#cdc4d4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                        <TextArea fx:id="profileBioField" prefHeight="80.0" wrapText="true" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-control-inner-background: #1a0826; -fx-text-fill: #f7e6f7; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-padding: 5 10 5 10;" />
+                                    </children>
+                                </VBox>
+
+                                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#handleCancelProfileEdit" style="-fx-background-color: transparent; -fx-text-fill: #e8e6e8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 14px;" text="%cancel" />
+                                        <Button mnemonicParsing="false" onAction="#handleUpdateProfile" style="-fx-background-color: transparent; -fx-text-fill: #f7e6f7; -fx-border-color: #f7e6f7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-padding: 5 15 5 15;" text="%profile.save" />
+                                    </children>
+                                    <padding>
+                                        <Insets top="10.0" />
+                                    </padding>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <VBox fx:id="partnerProfilePanel" alignment="TOP_CENTER" visible="false" managed="false" style="-fx-background-color: rgba(0, 0, 0, 0.85);">
+            <children>
+                <HBox fx:id="partnerProfileTitleBar" prefHeight="35.0" style="-fx-background-color: #12011c; -fx-padding: 0 5 0 15;">
+                    <children>
+                        <Label text="%partner.profile.title" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 18.0;" />
+                        <HBox HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleClosePartnerProfile" style="-fx-background-color: transparent; -fx-text-fill: #b18fc4; -fx-cursor: hand; -fx-font-family: 'System Bold'; -fx-font-size: 14;" text="✕" />
+                    </children>
+                </HBox>
+
+                <VBox alignment="CENTER" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox maxWidth="420.0" spacing="20.0" style="-fx-background-color: #09010f; -fx-background-radius: 12; -fx-padding: 30; -fx-border-color: #230b36; -fx-border-radius: 12; -fx-border-width: 1.5;">
+                            <effect>
+                                <DropShadow radius="25.0">
+                                    <color>
+                                        <Color red="0.694" green="0.56" blue="0.768" opacity="0.15" />
+                                    </color>
+                                </DropShadow>
+                            </effect>
+                            <children>
+                                <VBox alignment="CENTER" spacing="15.0">
+                                    <children>
+                                        <Rectangle fx:id="partnerAvatarRect" width="140.0" height="140.0" arcWidth="16.0" arcHeight="16.0" fill="#000000" stroke="transparent">
+                                            <effect>
+                                                <DropShadow radius="15.0" spread="0.1">
+                                                    <color>
+                                                        <Color red="0.968" green="0.901" blue="0.968" opacity="0.6" />
+                                                    </color>
+                                                </DropShadow>
+                                            </effect>
+                                        </Rectangle>
+                                        <VBox alignment="CENTER" spacing="2.0">
+                                            <children>
+                                                <Label fx:id="partnerNicknameLabel" text="%nickname" textFill="#f7e6f7" style="-fx-font-family: 'Courier New'; -fx-font-weight: bold; -fx-font-size: 20px;" />
+                                                <Label fx:id="partnerUsernameLabel" text="@username" textFill="#b18fc4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="%phone" textFill="#cdc4d4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                        <HBox alignment="CENTER_LEFT" prefHeight="35.0" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-padding: 0 10 0 10;">
+                                            <children>
+                                                <Label fx:id="partnerPhoneLabel" text="+380..." textFill="#f7e6f7" style="-fx-font-family: 'Courier New'; -fx-font-size: 16px;" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="%birth" textFill="#cdc4d4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                        <HBox alignment="CENTER_LEFT" prefHeight="35.0" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-padding: 0 10 0 10;">
+                                            <children>
+                                                <Label fx:id="partnerBirthLabel" text="не вказано" textFill="#f7e6f7" style="-fx-font-family: 'Courier New'; -fx-font-size: 16px;" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <children>
+                                        <Label text="%profile.about" textFill="#cdc4d4" style="-fx-font-family: 'Courier New'; -fx-font-size: 14px;" />
+                                        <HBox prefHeight="80.0" style="-fx-background-radius: 6; -fx-background-color: #1a0826; -fx-border-color: #230b36; -fx-border-radius: 6; -fx-padding: 8 10 8 10;">
+                                            <children>
+                                                <Label fx:id="partnerBioLabel" text="..." textFill="#f7e6f7" wrapText="true" maxWidth="340.0" style="-fx-font-family: 'Courier New'; -fx-font-size: 16px;" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                                    <children>
+                                        <Button mnemonicParsing="false" onAction="#handleClosePartnerProfile" style="-fx-background-color: transparent; -fx-text-fill: #f7e6f7; -fx-border-color: #f7e6f7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-padding: 5 25 5 25;" text="%partner.profile.close" />
+                                    </children>
+                                    <padding>
+                                        <Insets top="10.0" />
+                                    </padding>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+    <effect>
+        <InnerShadow blurType="GAUSSIAN" height="41.3" radius="20.35" width="42.1">
+            <color>
+                <Color red="0.699" green="0.617" blue="0.715" opacity="0.4" />
+            </color>
+        </InnerShadow>
+    </effect>
+</StackPane>
